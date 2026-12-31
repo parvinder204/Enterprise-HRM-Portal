@@ -30,10 +30,13 @@ async def project_analytics(user: User = Depends(require_permissions("projects:w
         return dict(rows.all())
 
     workload = await db.execute(
-        select(task_assignees.c.employee_id, func.count())
+        select(User.full_name, func.count())
+        .select_from(task_assignees)
         .join(Task, Task.id == task_assignees.c.task_id)
+        .join(Employee, Employee.id == task_assignees.c.employee_id)
+        .join(User, User.id == Employee.user_id)
         .where(in_scope, Task.status != "completed")
-        .group_by(task_assignees.c.employee_id).order_by(func.count().desc()).limit(20))
+        .group_by(Employee.id, User.full_name).order_by(func.count().desc()).limit(20))
     return {
         "projects_by_status": await grouped(Project.status, Project.id.in_(visible)),
         "tasks_by_status": await grouped(Task.status, in_scope),
@@ -41,7 +44,7 @@ async def project_analytics(user: User = Depends(require_permissions("projects:w
         "delayed_projects": await db.scalar(select(func.count(Project.id)).where(
             Project.id.in_(visible), Project.end_date < date.today(),
             Project.status.not_in(["completed", "cancelled"]))),
-        "workload": [{"employee_id": e, "open_tasks": n} for e, n in workload.all()],
+        "workload": [{"name": name, "value": n} for name, n in workload.all()],
     }
 
 

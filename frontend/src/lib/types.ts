@@ -27,3 +27,4 @@ export interface Conversation {
   members: { user_id: string; full_name: string; last_read_at: string | null; last_delivered_at: string | null }[];
 }
 export interface Message { id: string; sender_id: string; body: string; created_at: string }
+export interface Cycle { id: string; name: string; is_open: boolean; rating_max: number }

@@ -144,7 +144,8 @@ async def create_goal(data: GoalIn, user: User = Depends(get_current_user), db: 
     if not await relation(db, user, data.employee_id):
         raise HTTPException(403, "Not allowed")
     await open_cycle(db, data.cycle_id)
-    goal = Goal(**data.model_dump(), current=data.baseline)
+    goal = Goal(**data.model_dump(), current=data.baseline,
+                employee=await db.get(Employee, data.employee_id))
     db.add(goal)
     await db.flush()
     audit(db, user.id, "goal.created", goal.id, "goal")

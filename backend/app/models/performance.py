@@ -3,9 +3,10 @@ from decimal import Decimal
 from uuid import UUID
 
 from sqlalchemy import ForeignKey, Numeric, String, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.comms import Base, Stamped
+from app.models.hr import Employee
 
 
 class Cycle(Stamped, Base):
@@ -28,6 +29,11 @@ class Review(Stamped, Base):
     manager_rating: Mapped[int | None]
     manager_comment: Mapped[str | None] = mapped_column(String(3000))
     reviewer_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
+    employee: Mapped[Employee] = relationship(lazy="selectin")
+
+    @property
+    def employee_name(self) -> str:
+        return self.employee.full_name
 
 
 class Goal(Stamped, Base):
@@ -39,6 +45,11 @@ class Goal(Stamped, Base):
     baseline: Mapped[Decimal] = mapped_column(Numeric(14, 2))
     target: Mapped[Decimal] = mapped_column(Numeric(14, 2))
     current: Mapped[Decimal] = mapped_column(Numeric(14, 2))
+    employee: Mapped[Employee] = relationship(lazy="selectin")
+
+    @property
+    def employee_name(self) -> str:
+        return self.employee.full_name
 
     @property
     def progress(self) -> int:

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Clock, FolderKanban, Home, ListTodo, MessageSquare, Settings, LogOut, Menu, PanelLeft, Users } from "lucide-react";
+import { BarChart3, CalendarDays, Target, Clock, FolderKanban, Home, ListTodo, MessageSquare, Settings, LogOut, Menu, PanelLeft, Users } from "lucide-react";
 import { Navigate, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Bell } from "../components/Bell";
 import { RealtimeProvider } from "../context/realtime";
@@ -26,6 +26,8 @@ export default function AppLayout() {
     { to: "/projects", label: "Projects", icon: FolderKanban },
     { to: "/tasks", label: "Tasks", icon: ListTodo },
     { to: "/messages", label: "Messages", icon: MessageSquare },
+    { to: "/performance", label: "Performance", icon: Target },
+    ...(me.permission_names.some((p) => p === "employees:read" || p === "projects:write") ? [{ to: "/analytics", label: "Analytics", icon: BarChart3 }] : []),
     ...(canSeeDirectory(me) ? [{ to: "/employees", label: "Employees", icon: Users }] : []),
     ...(me.permission_names.some((p) => p === "departments:write" || p === "users:manage") ? [{ to: "/admin", label: "Administration", icon: Settings }] : []),
   ];

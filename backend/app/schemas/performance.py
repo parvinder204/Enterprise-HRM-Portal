@@ -39,6 +39,7 @@ class Assessment(BaseModel):
 class ReviewOut(Out):
     cycle_id: UUID
     employee_id: UUID
+    employee_name: str
     status: str
     self_rating: int | None
     self_comment: str | None
@@ -64,6 +65,7 @@ class GoalIn(BaseModel):
 class GoalOut(Out):
     cycle_id: UUID
     employee_id: UUID
+    employee_name: str
     title: str
     unit: str
     baseline: Decimal
