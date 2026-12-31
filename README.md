@@ -1,0 +1,17 @@
+# HRMS
+
+## Run
+1. `cp .env.example .env`, then set `SECRET_KEY` (32+ chars), `POSTGRES_PASSWORD` (letters and digits) and `SEED_ADMIN_PASSWORD` (12+ chars).
+2. `docker compose up --build`
+3. API docs: http://localhost:8000/docs, dev mail: http://localhost:8025
+
+## Progress
+- [x] Phase 1: structure and RBAC seed
+- [x] Phase 2: FastAPI, PostgreSQL, Alembic, Redis, Celery worker, Compose
+- [x] Phase 3: cookie auth, CSRF, rotation, lockout, rate limits, password reset, user admin, audit log
+- [ ] Phase 4: employees, departments, designations, attendance, leave, documents
+- [ ] Phase 5: projects, tasks, teams
+- [ ] Phase 6: messaging, notifications, Celery Beat
+- [ ] Phase 7: performance, analytics
+- [ ] Phase 8: React frontend, Nginx
+- [ ] Phases 9-10: tests, production Compose, full docs
