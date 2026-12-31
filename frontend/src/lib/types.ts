@@ -22,3 +22,8 @@ export interface Task {
   id: string; title: string; status: string; priority: string; due_date: string | null;
   assignee_ids: string[]; assignee_names: string[];
 }
+export interface Conversation {
+  id: string; title: string | null; unread: number;
+  members: { user_id: string; full_name: string; last_read_at: string | null; last_delivered_at: string | null }[];
+}
+export interface Message { id: string; sender_id: string; body: string; created_at: string }

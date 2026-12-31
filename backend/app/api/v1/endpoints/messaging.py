@@ -89,11 +89,11 @@ async def create(data: ConversationIn, user: User = Depends(get_current_user),
         kind = "group"
     else:
         raise HTTPException(422, "Choose members, and give groups a title")
-    active = await db.scalar(select(func.count(User.id)).where(User.id.in_(ids), User.is_active))
-    if active != len(ids):
+    users = list(await db.scalars(select(User).where(User.id.in_(ids), User.is_active)))
+    if len(users) != len(ids):
         raise HTTPException(422, "Unknown or inactive member")
     conversation = Conversation(kind=kind, title=title, direct_key=key, team_id=data.team_id,
-                                members=[ConversationMember(user_id=i) for i in ids])
+                                members=[ConversationMember(user=u) for u in users])
     db.add(conversation)
     await db.commit()
     return conversation

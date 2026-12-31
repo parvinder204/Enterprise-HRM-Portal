@@ -7,7 +7,7 @@ export function useUrlState() {
     setParams((prev) => {
       const next = new URLSearchParams(prev);
       value ? next.set(key, value) : next.delete(key);
-      if (key !== "page") next.delete("page");
+      if (key !== "page" && key !== "c") next.delete("page");
       return next;
     }, { replace });
   const page = Math.max(1, Math.floor(Number(params.get("page"))) || 1);

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Clock, FolderKanban, Home, ListTodo, LogOut, Menu, PanelLeft, Users } from "lucide-react";
+import { CalendarDays, Clock, FolderKanban, Home, ListTodo, MessageSquare, LogOut, Menu, PanelLeft, Users } from "lucide-react";
 import { Navigate, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
+import { Bell } from "../components/Bell";
+import { RealtimeProvider } from "../context/realtime";
 import { Skeleton } from "../components/ui";
 import { canSeeDirectory, useMe } from "../context/auth";
 import { ThemeToggle } from "../context/theme";
@@ -23,6 +25,7 @@ export default function AppLayout() {
     { to: "/leave", label: "Leave", icon: CalendarDays },
     { to: "/projects", label: "Projects", icon: FolderKanban },
     { to: "/tasks", label: "Tasks", icon: ListTodo },
+    { to: "/messages", label: "Messages", icon: MessageSquare },
     ...(canSeeDirectory(me) ? [{ to: "/employees", label: "Employees", icon: Users }] : []),
   ];
   const logout = async () => {
@@ -32,6 +35,7 @@ export default function AppLayout() {
   };
 
   return (
+    <RealtimeProvider userId={me.id}>
     <div className="min-h-screen md:flex">
       {open && <button aria-label="Close menu" className="fixed inset-0 z-10 bg-black/50 md:hidden" onClick={() => setOpen(false)} />}
       <aside className={`fixed inset-y-0 z-20 bg-sidebar p-3 text-white md:sticky md:top-0 md:h-screen ${open ? "block" : "hidden md:block"} ${small ? "w-56 md:w-16" : "w-56"}`}>
@@ -50,6 +54,7 @@ export default function AppLayout() {
           <button className="btn-plain md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}><Menu size={18} /></button>
           <button className="btn-plain hidden md:inline-flex" aria-label="Collapse sidebar" onClick={() => setSmall(!small)}><PanelLeft size={18} /></button>
           <span className="ml-auto truncate">{me.full_name}</span>
+          <Bell />
           <ThemeToggle />
           <button className="btn-plain" aria-label="Sign out" onClick={logout}><LogOut size={18} /></button>
         </header>
@@ -57,5 +62,6 @@ export default function AppLayout() {
       </div>
       <ScrollRestoration />
     </div>
+    </RealtimeProvider>
   );
 }

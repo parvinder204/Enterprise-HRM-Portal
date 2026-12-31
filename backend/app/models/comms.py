@@ -4,6 +4,7 @@ from uuid import UUID
 from sqlalchemy import ForeignKey, Index, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.models.auth import User
 from app.models.work import Base, Stamped
 
 
@@ -18,6 +19,11 @@ class ConversationMember(Base):
     user_id: Mapped[UUID] = user_fk(primary_key=True, index=True)
     last_read_at: Mapped[datetime | None]
     last_delivered_at: Mapped[datetime | None]
+    user: Mapped[User] = relationship(lazy="selectin")
+
+    @property
+    def full_name(self) -> str:
+        return self.user.full_name
 
 
 class Conversation(Stamped, Base):

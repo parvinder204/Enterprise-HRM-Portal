@@ -18,6 +18,7 @@ class ConversationIn(BaseModel):
 class MemberOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     user_id: UUID
+    full_name: str
     last_read_at: datetime | None
     last_delivered_at: datetime | None
 
