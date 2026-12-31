@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Calendar, CalendarDays, Megaphone, Target, Clock, FolderKanban, Home, ListTodo, MessageSquare, Settings, LogOut, Menu, PanelLeft, Users } from "lucide-react";
+import { BarChart3, Calendar, CalendarDays, Megaphone, Target, Clock, FolderKanban, Home, ListTodo, MessageSquare, Settings, UserCog, UsersRound, LogOut, Menu, PanelLeft, Users } from "lucide-react";
 import { Navigate, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Bell } from "../components/Bell";
 import { RealtimeProvider } from "../context/realtime";
@@ -30,8 +30,10 @@ export default function AppLayout() {
     ...(me.permission_names.some((p) => p === "employees:read" || p === "projects:write") ? [{ to: "/analytics", label: "Analytics", icon: BarChart3 }] : []),
     { to: "/announcements", label: "Announcements", icon: Megaphone },
     { to: "/calendar", label: "Calendar", icon: Calendar },
+    { to: "/teams", label: "Teams", icon: UsersRound },
     ...(canSeeDirectory(me) ? [{ to: "/employees", label: "Employees", icon: Users }] : []),
     ...(me.permission_names.some((p) => p === "departments:write" || p === "users:manage") ? [{ to: "/admin", label: "Administration", icon: Settings }] : []),
+    { to: "/settings", label: "Settings", icon: UserCog },
   ];
   const logout = async () => {
     await api("/auth/logout", "POST").catch(() => undefined);

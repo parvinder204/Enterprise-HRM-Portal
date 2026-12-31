@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FilesToggle } from "../components/Documents";
+import { Milestones, ProjectSettings } from "../components/ProjectManage";
 import { TaskBoard } from "../components/TaskBoard";
 import { State } from "../components/ui";
 import { useMe } from "../context/auth";
@@ -51,6 +52,8 @@ export default function ProjectDetail() {
             </div>
           )}
           <FilesToggle owner="project" ownerId={p.id} />
+          {canManage && <ProjectSettings project={p} />}
+          <Milestones projectId={p.id} canManage={canManage} />
           <TaskBoard filters={`project_id=${id}`} project={p} canManage={canManage} />
         </div>
       )}

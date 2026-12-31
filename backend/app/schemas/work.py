@@ -134,5 +134,6 @@ class CommentIn(BaseModel):
 
 class CommentOut(Out):
     author_id: UUID
+    author_name: str
     body: str
     created_at: datetime

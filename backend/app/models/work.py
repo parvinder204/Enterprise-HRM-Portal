@@ -5,6 +5,7 @@ from uuid import UUID
 from sqlalchemy import Column, ForeignKey, Numeric, String, Table
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.models.auth import User
 from app.models.hr import Base, Employee, Stamped
 
 
@@ -97,3 +98,8 @@ class TaskComment(Stamped, Base):
     task_id: Mapped[UUID] = mapped_column(ForeignKey("tasks.id", ondelete="CASCADE"), index=True)
     author_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"))
     body: Mapped[str] = mapped_column(String(2000))
+    author: Mapped[User] = relationship(lazy="selectin")
+
+    @property
+    def author_name(self) -> str:
+        return self.author.full_name

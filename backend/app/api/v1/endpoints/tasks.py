@@ -127,7 +127,7 @@ async def comments(task_id: UUID, params: PaginationParams = Depends(),
 async def comment(task_id: UUID, data: CommentIn, user: User = Depends(get_current_user),
                   db: AsyncSession = Depends(get_db)):
     await get_task(db, user, task_id)
-    item = TaskComment(task_id=task_id, author_id=user.id, body=data.body)
+    item = TaskComment(task_id=task_id, author=user, body=data.body)
     db.add(item)
     await db.commit()
     return item

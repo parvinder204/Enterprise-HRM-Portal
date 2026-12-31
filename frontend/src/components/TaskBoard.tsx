@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAction } from "../hooks/useAction";
 import { api } from "../lib/api";
 import type { Page, Project, Task } from "../lib/types";
+import { Comments } from "./Comments";
 import { FilesToggle } from "./Documents";
 import { State } from "./ui";
 
@@ -42,6 +43,7 @@ export function TaskBoard({ filters, project, canManage }: { filters: string; pr
                     </select>
                   )}
                   <FilesToggle owner="task" ownerId={t.id} />
+                  <Comments taskId={t.id} />
                 </li>
               ))}
             </ul>

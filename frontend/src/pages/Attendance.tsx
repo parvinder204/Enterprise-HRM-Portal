@@ -1,6 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Correction } from "../components/Correction";
 import { Pagination } from "../components/Pagination";
 import { State } from "../components/ui";
+import { useMe } from "../context/auth";
 import { useAction } from "../hooks/useAction";
 import { useUrlState } from "../hooks/useUrlState";
 import { api } from "../lib/api";
@@ -30,6 +32,7 @@ function Clock() {
 
 export default function AttendancePage() {
   const { params, page, update } = useUrlState();
+  const { data: me } = useMe();
   const filters = new URLSearchParams({ page: String(page), limit: "20", sort_by: "work_date" });
   ["date_from", "date_to"].forEach((k) => params.get(k) && filters.set(k, params.get(k)!));
   const query = useQuery({
@@ -60,6 +63,7 @@ export default function AttendancePage() {
               <span className="text-muted">
                 {[r.check_out && hours(r.worked_minutes), r.is_late && "Late", r.left_early && "Left early"].filter(Boolean).join(", ")}
               </span>
+              {me?.permission_names.includes("attendance:manage") && <Correction id={r.id} />}
             </li>
           ))}
         </ul>
