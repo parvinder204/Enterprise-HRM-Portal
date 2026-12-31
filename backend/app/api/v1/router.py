@@ -1,7 +1,11 @@
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import admin, auth
+from app.api.v1.endpoints import admin, attendance, auth, employees, leaves, organization
 
 router = APIRouter(prefix="/api/v1")
 router.include_router(auth.router)
 router.include_router(admin.router)
+router.include_router(organization.router)
+router.include_router(employees.router)
+router.include_router(attendance.router)
+router.include_router(leaves.router)

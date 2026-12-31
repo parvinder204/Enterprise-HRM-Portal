@@ -9,7 +9,7 @@
 - [x] Phase 1: structure and RBAC seed
 - [x] Phase 2: FastAPI, PostgreSQL, Alembic, Redis, Celery worker, Compose
 - [x] Phase 3: cookie auth, CSRF, rotation, lockout, rate limits, password reset, user admin, audit log
-- [ ] Phase 4: employees, departments, designations, attendance, leave, documents
+- [ ] Phase 4: employees, departments, designations, attendance, leave (done); documents, CSV import/export (pending)
 - [ ] Phase 5: projects, tasks, teams
 - [ ] Phase 6: messaging, notifications, Celery Beat
 - [ ] Phase 7: performance, analytics

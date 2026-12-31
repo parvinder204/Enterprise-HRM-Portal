@@ -3,7 +3,7 @@ import asyncio
 from alembic import context
 
 from app.core.database import engine
-from app.models.auth import Base
+from app.models.hr import Base
 
 
 def run(connection):

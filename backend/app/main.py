@@ -1,5 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 
 from app.api.v1.router import router
 from app.core.config import settings
@@ -11,6 +13,11 @@ app.add_middleware(CORSMiddleware, allow_origins=[settings.frontend_url], allow_
                    allow_methods=["GET", "POST", "PATCH", "DELETE"],
                    allow_headers=["Content-Type", "X-CSRF-Token"])
 app.include_router(router)
+
+
+@app.exception_handler(IntegrityError)
+async def conflict(request: Request, exc: IntegrityError):
+    return JSONResponse({"detail": "Duplicate or invalid reference"}, 409)
 
 
 @app.get("/health")
