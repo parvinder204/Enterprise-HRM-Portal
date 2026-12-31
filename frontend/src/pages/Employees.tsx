@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { CsvTools } from "../components/CsvTools";
 import { Pagination } from "../components/Pagination";
 import { useMe } from "../context/auth";
 import { State } from "../components/ui";
@@ -31,6 +32,7 @@ export default function Employees() {
         <h1 className="text-2xl font-bold">Employees</h1>
         {me?.permission_names.includes("employees:write") && <Link to="/employees/new" className="btn">Add employee</Link>}
       </div>
+      {me?.permission_names.includes("employees:write") && <CsvTools />}
       <div className="mb-4 grid gap-2 sm:grid-cols-4">
         <input className="input" aria-label="Search employees" placeholder="Search name, email or ID" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className="input" aria-label="Department" value={params.get("department") ?? ""} onChange={(e) => update("department", e.target.value)}>
