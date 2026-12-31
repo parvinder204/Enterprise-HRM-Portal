@@ -6,7 +6,7 @@ export function useAction(invalidate: string[], onDone?: () => void) {
   const client = useQueryClient();
   const toast = useToast();
   return useMutation({
-    mutationFn: ({ path, body }: { path: string; body?: unknown; done: string }) => api(path, "POST", body),
+    mutationFn: ({ path, body, method = "POST" }: { path: string; body?: unknown; method?: string; done: string }) => api(path, method, body),
     onSuccess: (_, { done }) => {
       toast(done);
       invalidate.forEach((key) => client.invalidateQueries({ queryKey: [key] }));

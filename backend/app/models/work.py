@@ -51,6 +51,10 @@ class Project(Stamped, Base):
     def member_ids(self) -> list[UUID]:
         return [m.id for m in self.members]
 
+    @property
+    def member_names(self) -> list[str]:
+        return [m.full_name for m in self.members]
+
 
 class Milestone(Stamped, Base):
     __tablename__ = "project_milestones"
@@ -78,6 +82,10 @@ class Task(Stamped, Base):
     @property
     def assignee_ids(self) -> list[UUID]:
         return [a.id for a in self.assignees]
+
+    @property
+    def assignee_names(self) -> list[str]:
+        return [a.full_name for a in self.assignees]
 
     @property
     def dependency_ids(self) -> list[UUID]:

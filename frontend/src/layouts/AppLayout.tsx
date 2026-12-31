@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, Clock, Home, LogOut, Menu, PanelLeft, Users } from "lucide-react";
+import { CalendarDays, Clock, FolderKanban, Home, ListTodo, LogOut, Menu, PanelLeft, Users } from "lucide-react";
 import { Navigate, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Skeleton } from "../components/ui";
 import { canSeeDirectory, useMe } from "../context/auth";
@@ -21,6 +21,8 @@ export default function AppLayout() {
     { to: "/", label: "Overview", icon: Home },
     { to: "/attendance", label: "Attendance", icon: Clock },
     { to: "/leave", label: "Leave", icon: CalendarDays },
+    { to: "/projects", label: "Projects", icon: FolderKanban },
+    { to: "/tasks", label: "Tasks", icon: ListTodo },
     ...(canSeeDirectory(me) ? [{ to: "/employees", label: "Employees", icon: Users }] : []),
   ];
   const logout = async () => {

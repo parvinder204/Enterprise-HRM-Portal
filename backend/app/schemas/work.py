@@ -78,6 +78,7 @@ class ProjectOut(Out):
     manager_id: UUID
     team_id: UUID | None
     member_ids: list[UUID]
+    member_names: list[str]
 
 
 class ProjectDetail(ProjectOut):
@@ -123,6 +124,7 @@ class TaskOut(Out):
     due_date: date | None
     progress: int
     assignee_ids: list[UUID]
+    assignee_names: list[str]
     dependency_ids: list[UUID]
 
 

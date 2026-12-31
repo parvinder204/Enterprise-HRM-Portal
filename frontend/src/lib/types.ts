@@ -14,3 +14,11 @@ export interface Leave {
   id: string; employee_id: string; employee_name: string; leave_type_name: string;
   start_date: string; end_date: string; days: number; reason: string; status: string;
 }
+export interface Project {
+  id: string; name: string; description: string; start_date: string; end_date: string; status: string; priority: string;
+  manager_id: string; member_ids: string[]; member_names: string[]; progress?: number; budget?: string | null;
+}
+export interface Task {
+  id: string; title: string; status: string; priority: string; due_date: string | null;
+  assignee_ids: string[]; assignee_names: string[];
+}
