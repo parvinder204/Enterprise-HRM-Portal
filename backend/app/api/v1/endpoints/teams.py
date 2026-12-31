@@ -8,6 +8,8 @@ from app.api.dependencies import get_current_user, require_permissions
 from app.core.database import get_db
 from app.core.pagination import Page, PaginationParams, paginate
 from app.models.auth import User
+from app.models.comms import Conversation, ConversationMember
+from app.models.hr import Employee
 from app.models.work import Team, team_members
 from app.schemas.work import TeamIn, TeamOut
 from app.services.audit import audit
@@ -17,6 +19,18 @@ router = APIRouter(prefix="/teams", tags=["teams"])
 write = require_permissions("teams:write")
 
 
+async def sync_conversation(db: AsyncSession, team: Team) -> None:
+    conversation = await db.scalar(select(Conversation).where(Conversation.team_id == team.id))
+    if not conversation:
+        return
+    ids = set(await db.scalars(select(Employee.user_id).where(
+        or_(Employee.id.in_(team.member_ids), Employee.id == team.owner_id))))
+    kept = [m for m in conversation.members if m.user_id in ids]
+    added = ids - {m.user_id for m in kept}
+    conversation.members = kept + [ConversationMember(user_id=i) for i in added]
+    conversation.title = team.name
+
+
 async def save(db: AsyncSession, actor: User, team: Team, data: TeamIn) -> Team:
     if data.lead_id and data.lead_id not in data.employee_ids:
         raise HTTPException(422, "The lead must be a member")
@@ -24,6 +38,7 @@ async def save(db: AsyncSession, actor: User, team: Team, data: TeamIn) -> Team:
     team.members = await assignable(db, actor, data.employee_ids)
     db.add(team)
     await db.flush()
+    await sync_conversation(db, team)
     audit(db, actor.id, "team.saved", team.id, "team")
     await db.commit()
     return team

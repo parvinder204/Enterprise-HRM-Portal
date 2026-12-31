@@ -20,6 +20,9 @@ services:
   celery_worker:
     <<: *app
     command: celery -A app.core.celery.celery_app worker -l info
+  celery_beat:
+    <<: *app
+    command: celery -A app.core.celery.celery_app beat -l info --schedule /tmp/celerybeat-schedule
   postgres:
     image: postgres:16-alpine
     environment: {POSTGRES_USER: hrms, POSTGRES_DB: hrms, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"}

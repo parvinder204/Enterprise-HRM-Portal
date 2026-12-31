@@ -1,4 +1,3 @@
-import asyncio
 from uuid import UUID
 
 from fastapi import HTTPException
@@ -8,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.auth import User
 from app.models.hr import Employee
 from app.models.work import Project, project_members
-from app.tasks.email import send_email
+from app.services.notifications import dispatch
 
 
 def is_admin(user: User) -> bool:
@@ -56,6 +55,5 @@ async def assignable(db: AsyncSession, user: User, ids: list[UUID]) -> list[Empl
     return found
 
 
-async def notify(employees: list[Employee], subject: str, body: str) -> None:
-    for employee in employees:
-        await asyncio.to_thread(send_email.delay, employee.email, subject, body)
+async def notify(db: AsyncSession, employees: list[Employee], category: str, title: str, body: str) -> None:
+    await dispatch(db, [e.user_id for e in employees], category, title, body)

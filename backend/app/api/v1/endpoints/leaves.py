@@ -1,4 +1,3 @@
-import asyncio
 from datetime import date
 from typing import Literal
 from uuid import UUID
@@ -16,7 +15,7 @@ from app.schemas.hr import BalanceOut, HolidayIn, HolidayOut, LeaveIn, LeaveOut
 from app.services.audit import audit
 from app.services.employees import own_profile, visible_ids
 from app.services.leaves import ACTIVE, build_request, used_days
-from app.tasks.email import send_email
+from app.services.notifications import dispatch
 
 router = APIRouter(tags=["leave"])
 
@@ -36,6 +35,10 @@ async def apply(data: LeaveIn, user: User = Depends(require_permissions("leaves:
     request = await build_request(db, employee.id, data)
     db.add(request)
     await db.commit()
+    if employee.manager_id:
+        manager = await db.get(Employee, employee.manager_id)
+        await dispatch(db, [manager.user_id], "leave", "Leave request awaiting review",
+                       f"{user.full_name} requested leave from {request.start_date}.")
     return request
 
 
@@ -86,8 +89,8 @@ async def decide(leave_id: UUID, decision: Literal["approve", "reject"],
     request.decided_by = user.id
     audit(db, user.id, f"leave.{request.status}", request.id, "leave")
     await db.commit()
-    await asyncio.to_thread(send_email.delay, employee.email, "Leave request update",
-                            f"Your leave from {request.start_date} is now {request.status}.")
+    await dispatch(db, [employee.user_id], "leave", "Leave request update",
+                   f"Your leave from {request.start_date} is now {request.status}.")
     return request
 
 

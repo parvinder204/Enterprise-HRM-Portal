@@ -11,7 +11,7 @@
 - [x] Phase 3: cookie auth, CSRF, rotation, lockout, rate limits, password reset, user admin, audit log
 - [ ] Phase 4: employees, departments, designations, attendance, leave (done); documents, CSV import/export (pending)
 - [ ] Phase 5: projects, tasks, teams, groups, analytics (done); attachments, project comments (pending)
-- [ ] Phase 6: messaging, notifications, Celery Beat
+- [x] Phase 6: messaging, notifications, Celery Beat (message attachments pending)
 - [ ] Phase 7: performance, analytics
 - [ ] Phase 8: React frontend, Nginx
 - [ ] Phases 9-10: tests, production Compose, full docs

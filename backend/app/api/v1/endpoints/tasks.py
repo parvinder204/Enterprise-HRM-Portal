@@ -111,7 +111,7 @@ async def assign(task_id: UUID, data: Members, actor: User = Depends(write), db:
     task.assignees = [members[i] for i in set(data.employee_ids)]
     audit(db, actor.id, "task.assigned", task.id, "task", ids=[str(i) for i in data.employee_ids])
     await db.commit()
-    await notify(added, "Task assignment", f"You were assigned: {task.title}")
+    await notify(db, added, "task", "Task assignment", f"You were assigned: {task.title}")
     return task
 
 

@@ -49,7 +49,7 @@ async def create(data: ProjectIn, actor: User = Depends(write), db: AsyncSession
     await db.flush()
     audit(db, actor.id, "project.created", project.id, "project")
     await db.commit()
-    await notify(members, "New project", f"You were added to {project.name}.")
+    await notify(db, members, "project", "New project", f"You were added to {project.name}.")
     return project
 
 
@@ -94,7 +94,7 @@ async def add_members(project_id: UUID, data: Members, actor: User = Depends(wri
     project.members.extend(added)
     audit(db, actor.id, "project.members_added", project.id, "project", ids=[str(e.id) for e in added])
     await db.commit()
-    await notify(added, "Project assignment", f"You were added to {project.name}.")
+    await notify(db, added, "project", "Project assignment", f"You were added to {project.name}.")
     return project
 
 
