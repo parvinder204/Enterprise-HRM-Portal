@@ -1,0 +1,9 @@
+services:
+  backend:
+    environment: {ENVIRONMENT: production}
+  celery_worker:
+    environment: {ENVIRONMENT: production}
+  celery_beat:
+    environment: {ENVIRONMENT: production}
+  frontend:
+    ports: ["127.0.0.1:8080:80"]
