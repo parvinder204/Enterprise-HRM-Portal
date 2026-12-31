@@ -32,7 +32,7 @@ async def balances(user: User = Depends(get_current_user), db: AsyncSession = De
 async def apply(data: LeaveIn, user: User = Depends(require_permissions("leaves:apply")),
                 db: AsyncSession = Depends(get_db)):
     employee = await own_profile(db, user, lock=True)
-    request = await build_request(db, employee.id, data)
+    request = await build_request(db, employee, data)
     db.add(request)
     await db.commit()
     if employee.manager_id:

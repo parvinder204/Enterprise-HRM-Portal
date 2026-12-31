@@ -6,3 +6,11 @@ export interface Employee {
   phone?: string | null; address?: string | null; emergency_contact?: string | null; salary?: string | null;
 }
 export interface Named { id: string; name: string }
+export interface Attendance {
+  id: string; employee_name: string; work_date: string; check_in: string; check_out: string | null;
+  is_late: boolean; left_early: boolean; worked_minutes: number;
+}
+export interface Leave {
+  id: string; employee_id: string; employee_name: string; leave_type_name: string;
+  start_date: string; end_date: string; days: number; reason: string; status: string;
+}

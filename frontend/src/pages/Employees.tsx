@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { Pagination } from "../components/Pagination";
 import { State } from "../components/ui";
 import { useUrlSearch, useUrlState } from "../hooks/useUrlState";
 import { api } from "../lib/api";
@@ -21,7 +22,6 @@ export default function Employees() {
   });
   const departments = useQuery({ queryKey: ["departments"], queryFn: () => api<Page<Named>>("/departments?limit=100&sort_by=name&sort_order=asc") });
   const department = (id: string | null) => departments.data?.items.find((d) => d.id === id)?.name ?? "Unassigned";
-  const meta = query.data?.pagination;
 
   return (
     <>
@@ -59,13 +59,7 @@ export default function Employees() {
           ))}
         </ul>
       </State>
-      {meta && (
-        <nav aria-label="Pagination" className="mt-4 flex items-center justify-between gap-2">
-          <button className="btn-plain" disabled={!meta.has_previous} onClick={() => update("page", String(Math.min(page - 1, meta.total_pages || 1)))}>Previous</button>
-          <span className="text-sm text-muted">Page {meta.page} of {meta.total_pages || 1}, {meta.total_items} total</span>
-          <button className="btn-plain" disabled={!meta.has_next} onClick={() => update("page", String(page + 1))}>Next</button>
-        </nav>
-      )}
+      <Pagination meta={query.data?.pagination} onPage={(p) => update("page", String(p))} />
     </>
   );
 }

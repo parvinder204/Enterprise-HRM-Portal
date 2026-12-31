@@ -5,7 +5,7 @@ from fastapi import HTTPException
 from sqlalchemy import extract, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.hr import Holiday, LeaveRequest, LeaveType
+from app.models.hr import Employee, Holiday, LeaveRequest, LeaveType
 from app.schemas.hr import LeaveIn
 
 ACTIVE = ("pending", "manager_approved", "approved")
@@ -26,7 +26,8 @@ async def working_days(db: AsyncSession, start: date, end: date) -> int:
     return sum(d.weekday() < 5 and d not in holidays for d in days)
 
 
-async def build_request(db: AsyncSession, employee_id: UUID, data: LeaveIn) -> LeaveRequest:
+async def build_request(db: AsyncSession, employee: Employee, data: LeaveIn) -> LeaveRequest:
+    employee_id = employee.id
     kind = await db.get(LeaveType, data.leave_type_id)
     if not kind:
         raise HTTPException(422, "Unknown leave type")
@@ -42,4 +43,4 @@ async def build_request(db: AsyncSession, employee_id: UUID, data: LeaveIn) -> L
         used = (await used_days(db, employee_id, data.start_date.year)).get(kind.id, 0)
         if used + days > kind.annual_days:
             raise HTTPException(409, "Insufficient leave balance")
-    return LeaveRequest(employee_id=employee_id, days=days, **data.model_dump())
+    return LeaveRequest(employee=employee, leave_type=kind, days=days, **data.model_dump())

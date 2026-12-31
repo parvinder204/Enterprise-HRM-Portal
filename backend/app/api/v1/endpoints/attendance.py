@@ -33,7 +33,7 @@ def close(record: Attendance, check_out: datetime) -> None:
 @router.post("/check-in", response_model=AttendanceOut, status_code=201)
 async def check_in(user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     employee, moment = await own_profile(db, user), now()
-    record = Attendance(employee_id=employee.id, work_date=local(moment).date(), check_in=moment,
+    record = Attendance(employee=employee, work_date=local(moment).date(), check_in=moment,
                         is_late=local(moment).time() > settings.shift_start)
     db.add(record)
     await db.commit()

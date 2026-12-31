@@ -66,6 +66,11 @@ class Attendance(Stamped, Base):
     is_late: Mapped[bool] = mapped_column(default=False)
     left_early: Mapped[bool] = mapped_column(default=False)
     worked_minutes: Mapped[int] = mapped_column(default=0)
+    employee: Mapped[Employee] = relationship(lazy="selectin")
+
+    @property
+    def employee_name(self) -> str:
+        return self.employee.full_name
 
 
 class LeaveType(Stamped, Base):
@@ -91,3 +96,13 @@ class LeaveRequest(Stamped, Base):
     reason: Mapped[str] = mapped_column(String(500))
     status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
     decided_by: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"))
+    employee: Mapped[Employee] = relationship(lazy="selectin")
+    leave_type: Mapped[LeaveType] = relationship(lazy="selectin")
+
+    @property
+    def employee_name(self) -> str:
+        return self.employee.full_name
+
+    @property
+    def leave_type_name(self) -> str:
+        return self.leave_type.name

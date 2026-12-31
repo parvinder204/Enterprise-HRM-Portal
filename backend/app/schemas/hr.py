@@ -106,6 +106,7 @@ class Correction(BaseModel):
 
 class AttendanceOut(Out):
     employee_id: UUID
+    employee_name: str
     work_date: date
     check_in: datetime
     check_out: datetime | None
@@ -129,6 +130,8 @@ class LeaveIn(BaseModel):
 
 class LeaveOut(Out):
     employee_id: UUID
+    employee_name: str
+    leave_type_name: str
     leave_type_id: UUID
     start_date: date
     end_date: date

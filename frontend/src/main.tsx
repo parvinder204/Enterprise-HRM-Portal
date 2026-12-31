@@ -3,6 +3,7 @@ import { ComponentType, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { Skeleton } from "./components/ui";
+import { ToastProvider } from "./context/toast";
 import AppLayout from "./layouts/AppLayout";
 import "./index.css";
 
@@ -17,6 +18,8 @@ const router = createBrowserRouter([
         element: <AppLayout />,
         children: [
           { path: "/", lazy: page(() => import("./pages/Overview")) },
+          { path: "/attendance", lazy: page(() => import("./pages/Attendance")) },
+          { path: "/leave", lazy: page(() => import("./pages/Leave")) },
           { path: "/employees", lazy: page(() => import("./pages/Employees")) },
           { path: "/employees/:id", lazy: page(() => import("./pages/Employee")) },
         ],
@@ -30,6 +33,8 @@ const client = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000,
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <QueryClientProvider client={client}><RouterProvider router={router} fallbackElement={<Skeleton />} /></QueryClientProvider>
+    <QueryClientProvider client={client}>
+      <ToastProvider><RouterProvider router={router} fallbackElement={<Skeleton />} /></ToastProvider>
+    </QueryClientProvider>
   </StrictMode>,
 );
