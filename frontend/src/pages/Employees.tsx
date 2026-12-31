@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Pagination } from "../components/Pagination";
+import { useMe } from "../context/auth";
 import { State } from "../components/ui";
 import { useUrlSearch, useUrlState } from "../hooks/useUrlState";
 import { api } from "../lib/api";
@@ -8,6 +9,7 @@ import type { Employee, Named, Page } from "../lib/types";
 
 export default function Employees() {
   const { params, page, update } = useUrlState();
+  const { data: me } = useMe();
   const [search, setSearch] = useUrlSearch();
   const filters = new URLSearchParams({ page: String(page), limit: "20" });
   ["search", "department", "status", "sort_by", "sort_order"].forEach((k) => {
@@ -25,7 +27,10 @@ export default function Employees() {
 
   return (
     <>
-      <h1 className="mb-4 text-2xl font-bold">Employees</h1>
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h1 className="text-2xl font-bold">Employees</h1>
+        {me?.permission_names.includes("employees:write") && <Link to="/employees/new" className="btn">Add employee</Link>}
+      </div>
       <div className="mb-4 grid gap-2 sm:grid-cols-4">
         <input className="input" aria-label="Search employees" placeholder="Search name, email or ID" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className="input" aria-label="Department" value={params.get("department") ?? ""} onChange={(e) => update("department", e.target.value)}>

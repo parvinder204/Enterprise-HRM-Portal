@@ -1,11 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { State } from "../components/ui";
+import { useMe } from "../context/auth";
 import { api } from "../lib/api";
 import type { Employee } from "../lib/types";
 
 export default function EmployeeProfile() {
   const { id } = useParams();
+  const { data: me } = useMe();
   const navigate = useNavigate();
   const { key } = useLocation();
   const query = useQuery({ queryKey: ["employee", id], queryFn: () => api<Employee>(`/employees/${id}`) });
@@ -25,6 +27,7 @@ export default function EmployeeProfile() {
       </nav>
       <State loading={query.isPending} error={query.error} retry={query.refetch}>
         <h1 className="mb-4 text-2xl font-bold">{e?.full_name}</h1>
+        {me?.permission_names.includes("employees:write") && <Link to={`/employees/${id}/edit`} className="btn-plain mb-4">Edit employee</Link>}
         <dl className="panel grid gap-4 sm:grid-cols-2">
           {rows?.map(([label, value]) => (
             <div key={label}><dt className="text-sm text-muted">{label}</dt><dd className="break-words">{value}</dd></div>
