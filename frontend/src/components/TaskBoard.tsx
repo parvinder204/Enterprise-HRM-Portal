@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useAction } from "../hooks/useAction";
 import { api } from "../lib/api";
 import type { Page, Project, Task } from "../lib/types";
+import { FilesToggle } from "./Documents";
 import { State } from "./ui";
 
 const columns = { todo: "To do", in_progress: "In progress", in_review: "In review", blocked: "Blocked", completed: "Completed" };
@@ -40,6 +41,7 @@ export function TaskBoard({ filters, project, canManage }: { filters: string; pr
                       ))}
                     </select>
                   )}
+                  <FilesToggle owner="task" ownerId={t.id} />
                 </li>
               ))}
             </ul>

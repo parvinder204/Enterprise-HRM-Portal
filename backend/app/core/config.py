@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     timezone: str = "Asia/Kolkata"
     shift_start: time = time(9, 30)
     shift_end: time = time(18, 0)
+    upload_dir: str = "/data/uploads"
     access_minutes: int = 15
     refresh_days: int = 7
     smtp_host: str

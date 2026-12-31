@@ -3,5 +3,5 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN useradd -m app
+RUN useradd -m app && mkdir -p /data/uploads && chown app /data/uploads
 USER app

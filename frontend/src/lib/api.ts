@@ -8,8 +8,8 @@ const send = (path: string, method: string, body?: unknown) =>
   fetch(`/api/v1${path}`, {
     method,
     credentials: "include",
-    headers: { "Content-Type": "application/json", "X-CSRF-Token": cookie("csrf_token") },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: { ...(body instanceof FormData ? {} : { "Content-Type": "application/json" }), "X-CSRF-Token": cookie("csrf_token") },
+    body: body === undefined || body instanceof FormData ? body : JSON.stringify(body),
   });
 
 let pending: Promise<Response> | null = null;

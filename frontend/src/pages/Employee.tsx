@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Documents } from "../components/Documents";
 import { State } from "../components/ui";
 import { useMe } from "../context/auth";
 import { api } from "../lib/api";
@@ -12,6 +13,8 @@ export default function EmployeeProfile() {
   const { key } = useLocation();
   const query = useQuery({ queryKey: ["employee", id], queryFn: () => api<Employee>(`/employees/${id}`) });
   const e = query.data;
+  const profile = useQuery({ queryKey: ["profile"], queryFn: () => api<Employee>("/employees/me"), retry: false });
+  const files = me?.permission_names.includes("employees:write") || profile.data?.id === id;
   const rows = e && ([
     ["Employee ID", e.employee_code], ["Email", e.email], ["Status", e.status], ["Type", e.employment_type.replace("_", " ")],
     ["Joined", e.joining_date], ["Location", e.work_location], ["Phone", e.phone], ["Address", e.address],
@@ -33,6 +36,7 @@ export default function EmployeeProfile() {
             <div key={label}><dt className="text-sm text-muted">{label}</dt><dd className="break-words">{value}</dd></div>
           ))}
         </dl>
+        {files && <section className="panel mt-4"><h2 className="mb-2 font-bold">Documents</h2><Documents owner="employee" ownerId={id!} /></section>}
       </State>
     </>
   );

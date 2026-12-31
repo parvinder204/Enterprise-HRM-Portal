@@ -5,6 +5,7 @@ import { useToast } from "../context/toast";
 import { useFeed } from "../hooks/useFeed";
 import { api } from "../lib/api";
 import type { Conversation, Message } from "../lib/types";
+import { FilesToggle } from "./Documents";
 import { State } from "./ui";
 
 export function Thread({ chat, userId }: { chat: Conversation; userId: string }) {
@@ -52,6 +53,7 @@ export function Thread({ chat, userId }: { chat: Conversation; userId: string })
   return (
     <div className="panel flex h-[70vh] flex-col">
       <p className="text-sm text-muted">{writer ? `${name(writer)} is typing` : `${online} of ${others.length} online`}</p>
+      <div className="max-h-48 overflow-y-auto"><FilesToggle owner="conversation" ownerId={chat.id} /></div>
       <State loading={query.isPending} error={query.error} retry={query.refetch}>
         <ul className="flex min-h-0 flex-1 flex-col-reverse gap-2 overflow-y-auto py-2">
           {items.map((m, i) => {
