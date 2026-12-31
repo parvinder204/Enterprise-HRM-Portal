@@ -1,3 +1,262 @@
+# HRM PROJECT - GITIGNORE
+# FastAPI + React + PostgreSQL + Celery + Redis + Docker
+
+# 1. ENVIRONMENT VARIABLES & SECRETS
 .env
+.env.*
+!.env.example
+!.env.*.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+credentials/
+config/secrets/
+
+
+# 2. PYTHON / FASTAPI BACKEND
 __pycache__/
+*.py[cod]
+*$py.class
+
+*.so
+*.dll
+*.dylib
+
+.Python
+build/
+dist/
+wheels/
+*.egg
+*.egg-info/
+.eggs/
+
+pip-wheel-metadata/
+share/python-wheels/
+
+venv/
+env/
+.venv/
+ENV/
+
+.python-version
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.dmypy.json
+dmypy.json
+
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+nosetests.xml
+test-results/
+
+*.log
+logs/
+
+instance/
+.webassets-cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# FastAPI / Uvicorn
+uvicorn.pid
+gunicorn.pid
+
+
+# 3. REACT / NODE.JS FRONTEND
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+dist/
+build/
+out/
+.next/
+.nuxt/
+.vite/
+.turbo/
+.parcel-cache/
+.cache/
+
+coverage/
+*.tsbuildinfo
+
+# Environment files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Package manager logs
+lerna-debug.log*
+
+
+# 4. POSTGRESQL / DATABASE
+*.sql.dump
+*.dump
+*.backup
+
+# Local database data
+postgres_data/
+pgdata/
+database_data/
+db_data/
+
+# PostgreSQL runtime files
+postmaster.pid
+postmaster.opts
+pg_log/
+pg_wal/
+
+# Database exports (review before committing)
+*.sql.gz
+*.dump.gz
+
+
+
+# 5. ALEMBIC
+# Ignore generated migration bytecode
+alembic/__pycache__/
+alembic/versions/__pycache__/
+
+
+# 6. CELERY / REDIS
+celerybeat-schedule
+celerybeat-schedule.*
+celerybeat.pid
+
+# Redis persistence
+dump.rdb
+appendonly.aof
+appendonlydir/
+redis_data/
+
+# Celery worker logs
+celery*.log
+
+
+# 7. DOCKER
+.docker/
+docker-data/
+docker-volumes/
+.dockerignore.bak
+
+# Docker Compose local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Local container logs
+docker-logs/
+
+
+# 8. LOGS & TEMPORARY FILES
+*.log
+logs/
+log/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.old
+*.orig
+*.rej
+
+# Runtime files
+run/
+*.pid
+*.sock
+
+
+# 9. FILE UPLOADS / HRM DOCUMENTS
+uploads/
+media/
+storage/
+private_storage/
+employee_documents/
+employee_uploads/
+profile_uploads/
+attachments/
+
+# Keep empty directories when required
+!uploads/.gitkeep
+!media/.gitkeep
+!storage/.gitkeep
+
+
+# 10. GENERATED REPORTS & EXPORTS
+reports/generated/
+exports/
+generated_reports/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+
+# Allow explicitly maintained templates
+!templates/
+!templates/**/*.xlsx
+!templates/**/*.pdf
+
+
+# 11. IDE / EDITORS
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Keep shared VS Code configuration if needed
+!.vscode/extensions.json
+!.vscode/settings.json
+
+
+# 12. OPERATING SYSTEM
+.DS_Store
+.AppleDouble
+.LSOverride
+
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+
+$RECYCLE.BIN/
+.Spotlight-V100/
+.Trashes/
+
+
+# 13. SECURITY / SCANNING / LOCAL TOOLS
+.bandit
+.secrets.baseline
+.safety/
+.pyre/
+.pyright/
+
+# 14. DOCUMENTATION / GENERATED ASSETS
+*.map
+storybook-static/
+playwright-report/
+test-results/
+.nyc_output/
+
+# END
