@@ -11,6 +11,7 @@ from app.core.redis import redis
 from app.core.security import now
 from app.models.auth import PasswordResetToken, RefreshSession
 from app.models.work import Task
+from app.services.announcements import publish_due
 from app.services.notifications import dispatch
 
 
@@ -30,6 +31,11 @@ async def cleanup() -> None:
         await db.commit()
 
 
+async def announcements() -> None:
+    async with SessionLocal() as db:
+        await publish_due(db)
+
+
 async def run(job) -> None:
     try:
         await job()
@@ -46,3 +52,8 @@ def task_reminders() -> None:
 @celery_app.task
 def purge_expired() -> None:
     asyncio.run(run(cleanup))
+
+
+@celery_app.task
+def publish_announcements() -> None:
+    asyncio.run(run(announcements))

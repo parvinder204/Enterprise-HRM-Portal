@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, CalendarDays, Target, Clock, FolderKanban, Home, ListTodo, MessageSquare, Settings, LogOut, Menu, PanelLeft, Users } from "lucide-react";
+import { BarChart3, Calendar, CalendarDays, Megaphone, Target, Clock, FolderKanban, Home, ListTodo, MessageSquare, Settings, LogOut, Menu, PanelLeft, Users } from "lucide-react";
 import { Navigate, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import { Bell } from "../components/Bell";
 import { RealtimeProvider } from "../context/realtime";
@@ -28,6 +28,8 @@ export default function AppLayout() {
     { to: "/messages", label: "Messages", icon: MessageSquare },
     { to: "/performance", label: "Performance", icon: Target },
     ...(me.permission_names.some((p) => p === "employees:read" || p === "projects:write") ? [{ to: "/analytics", label: "Analytics", icon: BarChart3 }] : []),
+    { to: "/announcements", label: "Announcements", icon: Megaphone },
+    { to: "/calendar", label: "Calendar", icon: Calendar },
     ...(canSeeDirectory(me) ? [{ to: "/employees", label: "Employees", icon: Users }] : []),
     ...(me.permission_names.some((p) => p === "departments:write" || p === "users:manage") ? [{ to: "/admin", label: "Administration", icon: Settings }] : []),
   ];
@@ -41,7 +43,7 @@ export default function AppLayout() {
     <RealtimeProvider userId={me.id}>
     <div className="min-h-screen md:flex">
       {open && <button aria-label="Close menu" className="fixed inset-0 z-10 bg-black/50 md:hidden" onClick={() => setOpen(false)} />}
-      <aside className={`fixed inset-y-0 z-20 bg-sidebar p-3 text-white md:sticky md:top-0 md:h-screen ${open ? "block" : "hidden md:block"} ${small ? "w-56 md:w-16" : "w-56"}`}>
+      <aside className={`fixed inset-y-0 z-20 bg-sidebar p-3 text-white overflow-y-auto md:sticky md:top-0 md:h-screen ${open ? "block" : "hidden md:block"} ${small ? "w-56 md:w-16" : "w-56"}`}>
         <nav className="space-y-1">
           {links.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === "/"} title={label} onClick={() => setOpen(false)}

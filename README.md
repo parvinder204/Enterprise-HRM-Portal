@@ -13,5 +13,5 @@
 - [ ] Phase 5: projects, tasks, teams, groups, analytics (done); attachments, project comments (pending)
 - [x] Phase 6: messaging, notifications, Celery Beat (message attachments pending)
 - [x] Phase 7: performance reviews, goals, HR and performance analytics, CSV reports
-- [ ] Phase 8: shell, sign-in, themes, overview, employee directory, attendance, leave, projects, tasks, Kanban, messaging, notifications, administration, performance, analytics, documents, Nginx (done); other screens (pending)
+- [ ] Phase 8: shell, sign-in, themes, overview, employee directory, attendance, leave, projects, tasks, Kanban, messaging, notifications, administration, performance, analytics, documents, announcements, calendar, Nginx (done); other screens (pending)
 - [ ] Phases 9-10: tests, production Compose, full docs

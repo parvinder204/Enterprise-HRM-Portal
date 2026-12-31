@@ -9,6 +9,7 @@ celery_app.conf.update(
     task_ignore_result=True,
     timezone=settings.timezone,
     beat_schedule={
+        "announcements": {"task": "app.tasks.reminders.publish_announcements", "schedule": crontab()},
         "task-reminders": {"task": "app.tasks.reminders.task_reminders", "schedule": crontab(hour=9, minute=0)},
         "purge-expired": {"task": "app.tasks.reminders.purge_expired", "schedule": crontab(hour=2, minute=0)},
     },
